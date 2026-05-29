@@ -1,0 +1,6 @@
+type,amount,category,note
+income,1000.0,salary,
+income,500.0,car rent,
+expense,500.0,rent,
+expense,200.0,food,food
+expense,100.0,gas,

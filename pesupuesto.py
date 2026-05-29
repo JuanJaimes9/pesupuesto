@@ -46,9 +46,24 @@ def main():
                 print("Transactions have been exported")
                 pause()
 
+            case "6":
+                name = input("Please, write the name of the file without extension: ")
+                csv_incomes, csv_expenses = csv_import(name)
+                for i in csv_incomes:
+                    income = Transaction("income", float(i["amount"]), i["category"], i["note"])
+                    transactions["incomes"].append(income)
+                
+                for j in csv_expenses:
+                    expense = Transaction("expense", float(j["amount"]), j["category"], j["note"])
+                    transactions["expenses"].append(expense)
+
+                print("Your transactions has been imported")
+                pause()
+
             case _:
                 print("Unknow command")
                 pause()
+
 
 
 def clear_screen():
@@ -67,6 +82,7 @@ def show_menu():
     print("3. Show balance")
     print("4. Show transactions")
     print("5. Export transactions")
+    print("6. Import transactions with CSV file")
     print("0. Exit")
     choice = input("Select an option: ")
     return choice
@@ -223,5 +239,20 @@ def export_transactions(transactions):
         for transaction in transactions["expenses"]:
             writer.writerow({"type": transaction.kind, "amount":transaction.amount, "category":transaction.category,"note":transaction.note})
 
+
+
+def csv_import(name):
+    csv_incomes = []
+    csv_expenses = []
+    with open(f"{name}.csv", "r") as csvfile:
+        reader = csv.DictReader(csvfile)
+        for row in reader:
+            if row["type"] == "income":
+                csv_incomes.append(row)
+            elif row["type"] == "expense":
+                csv_expenses.append(row)
+    return csv_incomes, csv_expenses
+    
+                
 if __name__ == "__main__":
     main()
