@@ -19,6 +19,7 @@ When the program starts, it displays an ASCII-art title and a menu with the avai
 - Calculate balance as total income minus total expenses.
 - Display transactions using a table format.
 - Export transactions to `transactions.csv`.
+- Import transactions for CSV file
 - Clear the terminal between menu actions for a cleaner user experience.
 - Test core project logic with `pytest`.
 
@@ -51,6 +52,7 @@ Important functions:
 - `show_balance(transactions)` calculates income minus expenses.
 - `show_transactions(transactions)` displays transactions with `tabulate`.
 - `export_transactions(transactions)` writes the current transactions to a CSV file.
+- `csv_import(name)` takes transactions from CSV file and import them.
 - `clear_screen()` clears the terminal using the correct command for the operating system.
 - `pause()` waits for the user to press Enter before returning to the menu.
 
